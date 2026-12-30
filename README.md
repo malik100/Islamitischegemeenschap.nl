@@ -14,6 +14,10 @@ Website: [islamitischegemeenschap.nl](https://islamitischegemeenschap.nl)
 
 We onderzoeken hoe mensen de islam leren kennen: wat bekeerlingen bereikte, wat hen tegenhield, en welke vragen en bezwaren niet-moslims hebben. Daarnaast bouwen we een netwerk van vrijwilligers die met hun beroep, kennis en tijd bijdragen. We vragen nooit om geld.
 
+## Lessen
+
+De lessen komen op [islamitischegemeenschap.nl/lessen](https://islamitischegemeenschap.nl/lessen/). Ze zijn nog niet open: een geleerde leest de eerste cursus nu mee. De mappen `lessen/` en `meelezen/` worden automatisch gemaakt; wijzig ze niet met de hand.
+
 ## Privacy
 
 - De vragenlijsten zijn anoniem. Een e-mailadres wordt alleen gevraagd voor een vervolggesprek en los van de antwoorden bewaard.
