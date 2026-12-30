@@ -5,29 +5,34 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Meelezen</title>
+<title>Meelezen · Islamitische Gemeenschap</title>
+<link rel="stylesheet" href="../lessen/fonts/fonts.css"><link rel="icon" href="../lessen/iconen/192.png"><link rel="apple-touch-icon" href="../lessen/iconen/180.png">
+<meta name="theme-color" content="#13302b">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 16px;background:#174f42;color:#fff;font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 18px;background:#13302b;color:#f1f5f0;font:17px/1.55 "DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{width:100%;max-width:420px}svg{width:46px;height:46px}
-h1{font:700 34px/1.12 Georgia,serif;margin:14px 0 8px}p{margin:0 0 18px;color:#d8e8e2}
-label{display:block;font-weight:600;margin-bottom:6px}
-input{width:100%;min-height:50px;padding:10px 14px;font:18px ui-monospace,Menlo,monospace;border:0;border-radius:10px;background:#fff;color:#17231f}
-button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:10px;background:#e8b84a;color:#241a00;font:600 17px system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.6}
-input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
-#m{min-height:1.6em;margin:12px 0 0;color:#ffe2a8;font-weight:600}
+h1{font:700 40px/1.1 Fraunces,Georgia,serif;margin:14px 0 10px}p{margin:0 0 20px;color:#d3dfd8}
+label{display:block;font-weight:700;margin-bottom:6px}
+input{width:100%;min-height:50px;padding:10px 14px;font:18px ui-monospace,Menlo,monospace;border:0;border-radius:6px;background:#f6f8f4;color:#13302b}
+button{width:100%;min-height:50px;margin-top:12px;border:0;border-radius:6px;background:#b4432b;color:#fff;font:700 17px "DM Sans",system-ui,sans-serif;cursor:pointer}button:disabled{opacity:.6}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #f1f5f0;outline-offset:3px}
+#m{min-height:1.6em;margin:12px 0 0;color:#f3c9b9;font-weight:700}
+a{color:#f1f5f0;display:inline-flex;align-items:center;min-height:44px}
+.bezig label,.bezig input,.bezig button,.bezig #t{display:none}
 </style>
 </head>
 <body>
 <main>
-<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V19a12 12 0 0 1 24 0v15" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="28" r="2.6" fill="#fff"/><circle cx="20" cy="25" r="2.6" fill="#e8c777"/><circle cx="26" cy="28" r="2.6" fill="#fff"/></svg>
+<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M8 34V19a12 12 0 0 1 24 0v15" fill="none" stroke="#f1f5f0" stroke-width="3.2" stroke-linecap="round"/><circle cx="14" cy="28" r="2.6" fill="#f1f5f0"/><circle cx="20" cy="25" r="2.6" fill="#e58a70"/><circle cx="26" cy="28" r="2.6" fill="#f1f5f0"/></svg>
 <h1>Meelezen</h1>
-<p>Deze lessen zijn nog in concept en alleen bedoeld voor wie is gevraagd om mee te lezen.</p>
+<p id="t">Deze lessen zijn nog in concept en alleen bedoeld voor wie is gevraagd om mee te lezen.</p>
 <form id="f"><label for="w">Wachtwoord</label><input id="w" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button id="k">Openen</button><p id="m" role="status"></p></form>
+<a href="../">Naar de startpagina</a>
 </main>
 <script>
 {
-const ZOUT='565ee9d344774f36381fe516dab3db48',RONDEN=600000,PLEK='meelezen-wachtwoord';
+const ZOUT='565ee9d344774f36381fe516dab3db48',RONDEN=600000,PLEK='meelezen-wachtwoord',LEES='../lessen/het-goede-gebieden/lees/';
 const w=document.getElementById('w'),k=document.getElementById('k'),m=document.getElementById('m');
 const bytes=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
 const net=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
@@ -37,14 +42,14 @@ const open_=async(key,d)=>crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(0,12)
 const opslag=(a,v)=>{try{return localStorage[a](PLEK,v)}catch(e){return null}};
 async function ontgrendel(s,stil){
   if(!crypto.subtle){m.textContent='Open deze pagina via https. Zonder beveiligde verbinding kan hij niet worden geopend.';return}
-  k.disabled=true;m.textContent='Even geduld…';
-  let d;try{d=await haal('cursus.bin')}catch(e){k.disabled=false;m.textContent='De lessen konden niet worden geladen. Controleer je internet.';return}
+  k.disabled=true;m.textContent='Even geduld…';const klaar=()=>{k.disabled=false;document.body.classList.remove('bezig')};if(stil)document.body.classList.add('bezig');
+  let d;try{d=await haal('pagina.bin')}catch(e){klaar();m.textContent='De lessen konden niet worden geladen. Controleer je internet.';return}
   const key=await sleutel(s);let t;
-  try{t=new TextDecoder().decode(await open_(key,d))}catch(e){k.disabled=false;opslag('removeItem');m.textContent=stil?'':'Dit wachtwoord klopt niet.';return}
+  try{t=new TextDecoder().decode(await open_(key,d))}catch(e){klaar();opslag('removeItem');m.textContent=stil?'':'Dit wachtwoord klopt niet.';return}
   opslag('setItem',s);
   // De cursuspagina gebruikt deze functie om een versleutelde leestekst te openen.
   window.leesOpen=async n=>{const v=window.open('','_blank');
-    try{const u=URL.createObjectURL(new Blob([await open_(key,await haal('lees/'+n+'.bin'))],{type:'application/pdf'}));if(v)v.location=u;else location.href=u}
+    try{const u=URL.createObjectURL(new Blob([await open_(key,await haal(LEES+n+'.bin'))],{type:'application/pdf'}));if(v)v.location=u;else location.href=u}
     catch(e){v?.close();alert('De leestekst kon niet worden geladen.')}};
   document.open();document.write(t);document.close();
 }
